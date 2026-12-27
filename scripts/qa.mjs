@@ -57,7 +57,11 @@ async function newPage(opts = {}) {
     if (m.type() === 'error') errors.push(m.text());
   });
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message));
-  page.on('requestfailed', (r) => errors.push('REQFAIL ' + r.url()));
+  page.on('requestfailed', (r) => {
+    // Плановые обрывы загрузки при переходах/перезагрузке — не ошибка сайта
+    if ((r.failure()?.errorText || '') === 'net::ERR_ABORTED') return;
+    errors.push('REQFAIL ' + r.url());
+  });
   await page.goto(BASE, { waitUntil: opts.js === false ? 'load' : 'networkidle' });
   return { context, page, errors };
 }
