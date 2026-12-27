@@ -1,0 +1,37 @@
+import configJson from '../public/config.json';
+import type { SiteConfig } from './lib/config';
+import { initCopy } from './modules/copy';
+import { initGallery } from './modules/gallery';
+import { initCompares } from './modules/compare';
+import { initFrameEditor } from './modules/frame-editor';
+import { initMobileCta } from './modules/mobile-cta';
+import { initMap } from './modules/map';
+import { initMessenger } from './modules/messenger';
+import { initCaseTabs } from './modules/tabs';
+import { initMenu, initYear } from './modules/ui';
+import { initScrollUi } from './modules/scroll-ui';
+import { initSlides } from './modules/slides';
+import { initPrinter } from './modules/printer';
+import { initCalculator } from './modules/calculator';
+import { initTheme, initThemeSwitcher } from './modules/theme';
+import { initAccent } from './modules/accent';
+
+const config = configJson as unknown as SiteConfig;
+
+initTheme();
+initAccent();
+initMenu();
+initYear();
+initThemeSwitcher();
+initSlides();
+initScrollUi();
+initCopy();
+const openMessenger = initMessenger(config);
+initGallery();
+initCaseTabs();
+const compare = initCompares();
+initFrameEditor(compare);
+initMobileCta();
+initMap();
+initPrinter(config);
+initCalculator(config, openMessenger);

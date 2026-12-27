@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Редактор кадрирования фото (открывается по адресу ?frames=1)
+   Панель плавающая, поэтому не меняет полноэкранные слайды и проверки вёрстки.
+   ========================================================================== */
+
+html[data-frame-editor='1'] .compare__stage.is-framing {
+  cursor: grab;
+  touch-action: none;
+  outline: 2px dashed rgba(13, 227, 131, 0.9);
+  outline-offset: 3px;
+}
+
+html[data-frame-editor='1'] .compare__stage.is-framing.is-dragging {
+  cursor: grabbing;
+}
+
+html[data-frame-editor='1'] .compare__stage.is-framing .compare__range {
+  pointer-events: none;
+}
+
+/* Сетка для выравнивания: центр и трети окна */
+html[data-frame-editor='1'] .compare__stage.is-framing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 1px), rgba(13, 227, 131, 0.7) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(13, 227, 131, 0.7) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to right, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.35) 33.333%, transparent calc(33.333% + 0.5px)),
+    linear-gradient(to right, transparent calc(66.666% - 0.5px), rgba(255, 255, 255, 0.35) 66.666%, transparent calc(66.666% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.35) 33.333%, transparent calc(33.333% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(66.666% - 0.5px), rgba(255, 255, 255, 0.35) 66.666%, transparent calc(66.666% + 0.5px));
+}
+
+.frame-editor {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  width: min(430px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px 16px 15px;
+  border: 1px solid rgba(13, 227, 131, 0.5);
+  border-radius: 16px;
+  background: rgba(7, 18, 14, 0.96);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+  color: #eef7f2;
+  font-family: var(--font-body, 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.frame-editor :focus-visible {
+  outline: 2px solid #0de383;
+  outline-offset: 2px;
+}
+
+.frame-editor__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.frame-editor__title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.frame-editor__case {
+  flex: 1 1 auto;
+  color: rgba(238, 247, 242, 0.65);
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.frame-editor__close {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef7f2;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.frame-editor__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.frame-editor__label {
+  flex: 0 0 62px;
+  color: rgba(238, 247, 242, 0.6);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.frame-editor__seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.frame-editor__seg button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(238, 247, 242, 0.78);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.frame-editor__seg button[aria-pressed='true'] {
+  background: #0de383;
+  color: #04140d;
+  font-weight: 600;
+}
+
+.frame-editor__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: rgba(238, 247, 242, 0.82);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.frame-editor__check input {
+  accent-color: #0de383;
+}
+
+.frame-editor__step {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef7f2;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.frame-editor__range {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: #0de383;
+  cursor: pointer;
+}
+
+.frame-editor__out {
+  flex: 0 0 46px;
+  color: #0de383;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.frame-editor__pos {
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(13, 227, 131, 0.09);
+  color: #c9f7e1;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-editor__hint {
+  margin: 8px 0 0;
+  color: rgba(238, 247, 242, 0.6);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.frame-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.frame-editor__actions button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef7f2;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.frame-editor__actions button:hover {
+  border-color: rgba(13, 227, 131, 0.6);
+}
+
+.frame-editor__actions button.is-primary {
+  margin-left: auto;
+  border-color: transparent;
+  background: #0de383;
+  color: #04140d;
+  font-weight: 700;
+}
+
+.frame-editor__actions button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.frame-editor__status {
+  margin: 8px 0 0;
+  color: rgba(238, 247, 242, 0.72);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.frame-editor__status:empty {
+  display: none;
+}
+
+.frame-editor__status[data-kind='ok'] {
+  color: #64f0ae;
+}
+
+.frame-editor__status[data-kind='error'] {
+  color: #ffb4a2;
+}
+
+.frame-editor__off {
+  margin: 4px 0 0;
+  color: rgba(238, 247, 242, 0.72);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.frame-editor-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(13, 227, 131, 0.6);
+  border-radius: 999px;
+  background: rgba(7, 18, 14, 0.96);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  color: #0de383;
+  font-family: var(--font-body, 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .frame-editor {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: calc(100dvh - 16px);
+  }
+
+  .frame-editor__label {
+    flex-basis: 52px;
+  }
+
+  .frame-editor__check {
+    margin-left: 0;
+  }
+
+  .frame-editor-pill {
+    right: 8px;
+    bottom: 8px;
+  }
+}

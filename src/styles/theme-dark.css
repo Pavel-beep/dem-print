@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Тёмная тема (по умолчанию) — высокий контраст, как в референсе:
+   глубокий зелёно-чёрный фон, фирменный #0DE383, светлый текст и узор из
+   концентрических окружностей (public/images/rings.svg).
+   Подключается после theme-emerald.css.
+   ========================================================================== */
+
+html[data-mode='dark'] {
+  color-scheme: dark;
+  --backdrop: #050d0a;
+  --backdrop-soft: #08130f;
+  --surface: #0c1813;
+  --surface-2: #0f1e18;
+  --graphite: #eef6f1;
+  --muted: #8fa59b;
+  --line: rgba(226, 255, 241, 0.12);
+  --line-strong: rgba(226, 255, 241, 0.26);
+  --line-light: rgba(226, 255, 241, 0.12);
+  --ink-deep: #04100b;
+  --ink-panel: #07130e;
+  --ink-card: #0b1a14;
+  --panel-dark: #07130e;
+  --field-dark: #10211a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px -14px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 22px 48px -26px rgba(0, 0, 0, 0.72);
+  --shadow-lg: 0 10px 24px -14px rgba(0, 0, 0, 0.55), 0 44px 90px -42px rgba(0, 0, 0, 0.85);
+  --focus: var(--amber);
+}
+
+/* Фон страницы: глубокий зелёно-чёрный + тонкие концентрические окружности */
+html[data-mode='dark'] body {
+  background-color: var(--backdrop);
+  background-image: url('/images/rings.svg');
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] body::after {
+  opacity: 0.05;
+}
+
+html[data-mode='dark'] ::selection {
+  background: var(--amber);
+  color: #04120c;
+}
+
+/* ---------- Шапка ---------- */
+
+html[data-mode='dark'] .header,
+html[data-mode='dark'] .header.is-scrolled {
+  background: rgba(5, 13, 10, 0.74);
+  border-bottom-color: var(--line);
+}
+
+html[data-mode='dark'] .header.is-scrolled {
+  background: rgba(5, 14, 11, 0.9);
+  box-shadow: 0 14px 36px -22px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode='dark'] .header__link {
+  color: #9db3a9;
+}
+
+html[data-mode='dark'] .header__link:hover,
+html[data-mode='dark'] .header__link.is-active {
+  color: #f4fbf7;
+  background: rgba(238, 246, 241, 0.09);
+}
+
+html[data-mode='dark'] .menu__toggle:hover {
+  background: rgba(238, 246, 241, 0.09);
+}
+
+html[data-mode='dark'] .menu__panel {
+  background: #07130e;
+}
+
+html[data-mode='dark'] .menu__link {
+  color: #f4fbf7;
+}
+
+html[data-mode='dark'] .logo__mark {
+  color: var(--amber);
+  filter: drop-shadow(0 0 8px rgba(var(--amber-rgb), 0.55));
+}
+
+/* ---------- Герой: максимальный контраст ---------- */
+
+html[data-mode='dark'] .hero::before {
+  background: radial-gradient(circle, rgba(var(--amber-rgb), 0.3) 0%, rgba(var(--amber-rgb), 0.1) 40%, transparent 68%);
+}
+
+html[data-mode='dark'] .hero::after {
+  background-image: radial-gradient(rgba(238, 246, 241, 0.2) 1px, transparent 1.2px);
+  opacity: 0.45;
+}
+
+html[data-mode='dark'] .hero__title {
+  color: #f4fbf7;
+  text-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+html[data-mode='dark'] .hero__mark {
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 100%);
+  color: #04140d;
+  box-shadow: 0 10px 26px -16px rgba(var(--amber-rgb), 0.45);
+}
+
+html[data-mode='dark'] .hero__lead {
+  color: #aec2b8;
+}
+
+/* Кнопки в тёмной теме: тёмный текст на зелёном и мягкое свечение без «засветов». */
+html[data-mode='dark'] .btn--primary,
+html[data-mode='dark'] .btn--primary:hover,
+html[data-mode='dark'] .header__cta,
+html[data-mode='dark'] .hero__btn.btn--primary,
+html[data-mode='dark'] .mobile-cta__btn,
+html[data-mode='dark'] .compare__knob,
+html[data-mode='dark'] .mode-switch__btn[aria-pressed='true'] {
+  color: #04140d;
+  text-shadow: none;
+}
+
+html[data-mode='dark'] .btn--primary,
+html[data-mode='dark'] .hero__btn.btn--primary {
+  box-shadow:
+    0 8px 20px -16px rgba(var(--amber-rgb), 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html[data-mode='dark'] .btn--primary:hover,
+html[data-mode='dark'] .hero__btn.btn--primary:hover {
+  box-shadow:
+    0 10px 22px -16px rgba(var(--amber-rgb), 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html[data-mode='dark'] .header__cta {
+  box-shadow: 0 6px 14px -12px rgba(var(--amber-rgb), 0.42);
+}
+
+html[data-mode='dark'] .mobile-cta__btn {
+  box-shadow:
+    0 8px 18px -14px rgba(var(--amber-rgb), 0.42),
+    0 8px 18px -14px rgba(0, 0, 0, 0.6);
+}
+
+html[data-mode='dark'] .hero__btn.btn--ghost {
+  border-color: rgba(238, 246, 241, 0.22);
+  background: rgba(10, 24, 19, 0.62);
+  color: #f2faf6;
+}
+
+html[data-mode='dark'] .hero__btn.btn--ghost:hover {
+  border-color: var(--amber);
+  background: rgba(var(--amber-rgb), 0.1);
+  box-shadow: 0 10px 24px -22px rgba(var(--amber-rgb), 0.35);
+}
+
+html[data-mode='dark'] .hero__specs {
+  border-color: rgba(226, 255, 241, 0.12);
+  background: rgba(8, 20, 16, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 26px 60px -38px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode='dark'] .hero__spec {
+  border-left-color: rgba(226, 255, 241, 0.12);
+}
+
+html[data-mode='dark'] .hero__spec-value {
+  color: #f4fbf7;
+}
+
+html[data-mode='dark'] .hero__specs .hero__spec {
+  border-color: rgba(226, 255, 241, 0.12);
+  background: rgba(8, 20, 16, 0.66);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -30px rgba(0, 0, 0, 0.8);
+}
+
+html[data-mode='dark'] .hero__spec-label {
+  color: #8fa59b;
+}
+
+html[data-mode='dark'] .hero__spec-scheme {
+  --scheme-ink: #eef6f1;
+  --scheme-line: #8fa59b;
+  --scheme-rgb: 226, 255, 241;
+  --scheme-vat: #0a1712;
+  --scheme-muted: #8fa59b;
+}
+
+html[data-mode='dark'] .hero .printer__stage::before {
+  background: radial-gradient(closest-side, rgba(var(--amber-rgb), 0.3) 0%, rgba(var(--amber-rgb), 0.11) 46%, transparent 100%);
+}
+
+/* ---------- Кнопки-призраки и чипы ---------- */
+
+html[data-mode='dark'] .btn--ghost {
+  border-color: var(--line-strong);
+  background: rgba(10, 24, 19, 0.62);
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] .btn--ghost:hover {
+  border-color: var(--amber);
+  background: rgba(var(--amber-rgb), 0.1);
+  box-shadow: none;
+}
+
+/* ---------- Навигация по слайдам ---------- */
+
+html[data-mode='dark'] .slide-nav {
+  border-color: var(--line);
+  background: rgba(6, 17, 13, 0.8);
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode='dark'] .slide-nav__dot {
+  background: rgba(238, 246, 241, 0.26);
+}
+
+html[data-mode='dark'] .slide-nav__dot.is-active {
+  background: var(--amber);
+}
+
+/* ---------- Работы ---------- */
+
+html[data-mode='dark'] .works__filters {
+  border-color: var(--line);
+  background: rgba(8, 20, 16, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html[data-mode='dark'] .carousel__dot {
+  background: rgba(238, 246, 241, 0.24);
+}
+
+html[data-mode='dark'] .carousel__dot:hover {
+  background: rgba(238, 246, 241, 0.5);
+}
+
+html[data-mode='dark'] .carousel__dot.is-active {
+  background: var(--amber);
+}
+
+html[data-mode='dark'] .carousel.is-ready .carousel__progress {
+  background: rgba(238, 246, 241, 0.13);
+}
+
+/* В тёмной теме окна у карусели тоже нет: карточки растворяются у краёв */
+html[data-mode='dark'] .carousel.is-ready .carousel__viewport {
+  background: none;
+  box-shadow: none;
+}
+
+html[data-mode='dark'] .carousel.is-ready .carousel__viewport::before {
+  content: none;
+}
+
+html[data-mode='dark'] .carousel.is-ready .carousel__arrow {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(18, 21, 24, 0.58);
+  color: #fbfaf7;
+}
+
+html[data-mode='dark'] .carousel.is-ready .carousel__arrow:hover {
+  border-color: var(--amber);
+  background: rgba(18, 21, 24, 0.88);
+  color: var(--amber-bright);
+}
+
+html[data-mode='dark'] .carousel.is-ready .work[data-pos='0'] .work__card {
+  box-shadow:
+    0 48px 88px -34px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(var(--amber-rgb), 0.26),
+    0 0 46px -16px rgba(var(--amber-rgb), 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-mode='dark'] .carousel.is-ready .work[data-pos='1'] .work__card,
+html[data-mode='dark'] .carousel.is-ready .work[data-pos='-1'] .work__card {
+  filter: brightness(0.55) saturate(0.72);
+}
+
+html[data-mode='dark'] .carousel.is-ready .work[data-pos='2'] .work__card,
+html[data-mode='dark'] .carousel.is-ready .work[data-pos='-2'] .work__card {
+  filter: brightness(0.34) saturate(0.6);
+}
+
+/* ---------- Калькулятор: тот же фон с окружностями ---------- */
+
+/* В тёмных секциях (калькулятор, контакты) --surface исторически означает
+   светлый текст, поэтому внутри них возвращаем светлое значение. */
+html[data-mode='dark'] .calc,
+html[data-mode='dark'] .contacts {
+  --surface: #f2faf6;
+}
+
+html[data-mode='dark'] .calc {
+  background: var(--ink-deep);
+  color: #eef6f1;
+}
+
+html[data-mode='dark'] .calc__bar-area span {
+  color: #f2faf6;
+}
+
+html[data-mode='dark'] .calc .btn--text-on-dark {
+  color: #eef6f1;
+  text-decoration-color: rgba(238, 246, 241, 0.45);
+}
+
+html[data-mode='dark'] .calc .btn--text-on-dark:hover {
+  color: var(--amber-bright);
+  text-decoration-color: var(--amber-bright);
+}
+
+html[data-mode='dark'] .calc__viewer {
+  background: radial-gradient(95% 85% at 50% 40%, #12261e 0%, #0b1914 55%, #07110d 100%);
+}
+
+html[data-mode='dark'] .compare__badge {
+  border-color: rgba(238, 246, 241, 0.16);
+  background: rgba(6, 17, 13, 0.84);
+  color: #f2faf6;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.8);
+}
+
+html[data-mode='dark'] .calc::before {
+  background:
+    radial-gradient(58% 55% at 8% 4%, rgba(var(--amber-rgb), 0.22) 0%, transparent 62%),
+    radial-gradient(46% 46% at 94% 92%, rgba(var(--amber-rgb), 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #07130e 0%, #04100b 100%);
+}
+
+html[data-mode='dark'] .calc::after {
+  background-image: url('/images/rings.svg');
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.9;
+}
+
+html[data-mode='dark'] .calc .select,
+html[data-mode='dark'] .calc .qty {
+  border-color: rgba(226, 255, 241, 0.16);
+  background: #13241c;
+}
+
+html[data-mode='dark'] .calc .select:hover {
+  border-color: rgba(226, 255, 241, 0.34);
+}
+
+html[data-mode='dark'] .calc__window {
+  border-color: rgba(226, 255, 241, 0.11);
+  background: linear-gradient(180deg, #0e1d17 0%, #09150f 100%);
+  box-shadow:
+    0 54px 100px -46px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Кейсы «Нет файла? Не проблема!» ---------- */
+
+html[data-mode='dark'] .cases__card {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html[data-mode='dark'] .tab {
+  border-color: var(--line);
+  background: #0e1d17;
+  color: var(--graphite);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html[data-mode='dark'] .tab:hover {
+  border-color: var(--line-strong);
+  background: #13271f;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-mode='dark'] .tab.is-active,
+html[data-mode='dark'] .tab.is-active:hover {
+  border-color: var(--amber);
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 100%);
+  color: #04140d;
+  box-shadow: 0 10px 22px -18px rgba(var(--amber-rgb), 0.45);
+}
+
+/* Общий переключатель «Предмет / Фото / Идея» в тёмной теме */
+html[data-mode='dark'] .cases .tabs {
+  border-color: rgba(226, 255, 241, 0.12);
+  background: rgba(9, 22, 17, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html[data-mode='dark'] .cases .tabs__thumb {
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 100%);
+  box-shadow:
+    0 10px 22px -18px rgba(var(--amber-rgb), 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+html[data-mode='dark'] .cases .tabs .tab {
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] .cases .tabs .tab:hover {
+  color: #ffffff;
+}
+
+html[data-mode='dark'] .cases .tabs .tab.is-active,
+html[data-mode='dark'] .cases .tabs .tab.is-active:hover {
+  color: #04140d;
+}
+
+html[data-mode='dark'] .case-specs {
+  border-top-color: var(--line-strong);
+}
+
+html[data-mode='dark'] .case-spec {
+  border-bottom-color: var(--line);
+}
+
+html[data-mode='dark'] .case-spec dd {
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] .case-panel__tip {
+  border-color: var(--line);
+  background: rgba(238, 246, 241, 0.04);
+}
+
+html[data-mode='dark'] .compare__stage {
+  border-color: var(--line);
+}
+
+html[data-mode='dark'] .compare__caption {
+  color: #a7bbb1;
+}
+
+html[data-mode='dark'] .compare__layer--text {
+  background: #0c1a14;
+}
+
+html[data-mode='dark'] .compare__note-label {
+  border-bottom-color: rgba(238, 246, 241, 0.22);
+  color: #9db5aa;
+}
+
+html[data-mode='dark'] .compare__note-text {
+  color: #eef6f1;
+}
+
+/* ---------- Частые вопросы ---------- */
+
+html[data-mode='dark'] .faq-item {
+  border-color: var(--line);
+  background: rgba(9, 22, 17, 0.72);
+}
+
+html[data-mode='dark'] .faq-item:hover {
+  border-color: var(--line-strong);
+  background: rgba(14, 32, 25, 0.85);
+}
+
+html[data-mode='dark'] .faq-item[open] {
+  border-color: rgba(var(--amber-rgb), 0.45);
+  background: #0b1a14;
+  box-shadow: 0 26px 54px -34px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode='dark'] .faq-item__a p {
+  color: #a7bbb1;
+}
+
+html[data-mode='dark'] .faq-item[open] .faq-item__icon::before,
+html[data-mode='dark'] .faq-item[open] .faq-item__icon::after {
+  background: #04120c;
+}
+
+/* ---------- Контакты: тот же фон с окружностями ---------- */
+
+html[data-mode='dark'] .contacts {
+  background: var(--ink-deep);
+}
+
+html[data-mode='dark'] .contacts::before {
+  background:
+    radial-gradient(68% 60% at 86% 8%, rgba(var(--amber-rgb), 0.2) 0%, transparent 62%),
+    radial-gradient(48% 48% at 6% 94%, rgba(var(--amber-rgb), 0.07) 0%, transparent 65%);
+}
+
+html[data-mode='dark'] .contacts::after {
+  background-image: url('/images/rings.svg');
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: cover;
+  -webkit-mask-image: radial-gradient(80% 80% at 82% 28%, #000 0%, transparent 88%);
+  mask-image: radial-gradient(80% 80% at 82% 28%, #000 0%, transparent 88%);
+  opacity: 0.95;
+}
+
+html[data-mode='dark'] .footer {
+  background: #030b08;
+}
+
+/* ---------- Диалоги, меню, плашки ---------- */
+
+html[data-mode='dark'] .dialog,
+html[data-mode='dark'] .messenger-dialog,
+html[data-mode='dark'] .lightbox-dialog {
+  border-color: var(--line);
+  background: #0a1712;
+  color: var(--graphite);
+  box-shadow: 0 50px 110px -40px rgba(0, 0, 0, 0.95);
+}
+
+html[data-mode='dark'] .messenger-link {
+  border-color: var(--line);
+  background: rgba(238, 246, 241, 0.04);
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] .messenger-link:hover {
+  border-color: var(--line-strong);
+  background: rgba(238, 246, 241, 0.08);
+}
+
+html[data-mode='dark'] .toast {
+  background: #0c1c16;
+  color: var(--graphite);
+}
+
+html[data-mode='dark'] .lightbox {
+  background: rgba(2, 8, 6, 0.86);
+}
+
+html[data-mode='dark'] .lightbox__info {
+  background: #0a1712;
+  color: var(--graphite);
+}
+
+@media (max-width: 959px) {
+  html[data-mode='dark'] .mobile-cta {
+    background: linear-gradient(180deg, rgba(5, 13, 10, 0) 0%, rgba(5, 13, 10, 0.88) 45%, rgba(5, 13, 10, 0.98) 100%);
+  }
+}
+
+/* Баннер «Нет файла? Не проблема!» в тёмной теме: стеклянные карточки 01 / 02 */
+html[data-mode='dark'].slides-mode #cases .case-spec {
+  border-color: rgba(226, 255, 241, 0.12);
+  background: rgba(9, 22, 17, 0.58);
+}
+
+html[data-mode='dark'].slides-mode #cases .case-spec::before {
+  color: var(--amber);
+  opacity: 0.55;
+}

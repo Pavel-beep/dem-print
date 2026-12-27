@@ -1,0 +1,893 @@
+/* ==========================================================================
+   «Изумруд» — доработки базового варианта (26.12.2026):
+   типографика в духе «Неона», выравнивание кнопок по карточкам, крупная
+   карусель с близкими соседями, изометрическая схема пустого 3D-просмотра.
+   ========================================================================== */
+
+html[data-theme='emerald'] {
+  --em-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+  --font-body: var(--em-mono);
+}
+
+/* ---------- Палитра из референса: тёплая бумага, графит, зелёный #0DE383 ---------- */
+
+html[data-theme='emerald'] {
+  --backdrop-soft: #e4dccb;
+  --header-bg: rgba(237, 230, 216, 0.86);
+}
+
+html[data-theme='emerald'] .header,
+html[data-theme='emerald'] .header.is-scrolled {
+  background: rgba(237, 230, 216, 0.86);
+}
+
+html[data-theme='emerald'] .header.is-scrolled {
+  background: rgba(247, 242, 232, 0.92);
+}
+
+html[data-theme='emerald'] .calc {
+  background: var(--ink-deep);
+}
+
+/* ---------- Первый экран: принтер seamless, без отдельного окна ---------- */
+
+html[data-theme='emerald'] .hero .printer {
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme='emerald'] .hero .printer__stage {
+  /* Ни фона, ни обрезки: сцена и мягкое свечение растворяются в фоне страницы. */
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+}
+
+/* Мягкое изумрудное свечение позади принтера: выходит за пределы сцены и гаснет
+   до нуля, поэтому не даёт прямоугольной границы. */
+html[data-theme='emerald'] .hero .printer__stage::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: -16% -12% -12% -14%;
+  background: radial-gradient(closest-side, rgba(var(--amber-rgb), 0.17) 0%, rgba(var(--amber-rgb), 0.07) 44%, transparent 100%);
+  pointer-events: none;
+}
+
+html[data-theme='emerald'] .hero .printer__poster,
+html[data-theme='emerald'] .hero .printer__canvas {
+  z-index: 1;
+  /* Канвас и постер растворяются по краям: уезжающая коробка и тени не обрезаются. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 2.2%, #000 97.8%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 2.2%, #000 97.8%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 960px) {
+  html[data-theme='emerald'] .hero .printer {
+    margin-right: clamp(-22px, -1.4vw, -8px);
+    margin-left: -8px;
+  }
+}
+
+/* ---------- Типографика как в «Неоне» ---------- */
+
+html[data-theme='emerald'] body {
+  font-family: var(--em-mono);
+}
+
+html[data-theme='emerald'] .logo {
+  gap: 9px;
+  color: var(--graphite);
+  font-family: var(--em-mono);
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: normal;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .logo__mark {
+  color: var(--amber);
+  filter: drop-shadow(0 0 8px rgba(var(--amber-rgb), 0.35));
+}
+
+html[data-theme='emerald'] .header__link {
+  font-family: var(--em-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .header__cta {
+  font-family: var(--em-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .menu__toggle {
+  font-family: var(--em-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .menu__link {
+  font-family: var(--em-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .menu__note {
+  font-family: var(--em-mono);
+  font-size: 11px;
+}
+
+html[data-theme='emerald'] .hero__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 80;
+  font-size: clamp(32px, 3.5vw, 50px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+html[data-theme='emerald'] .hero__lead {
+  max-width: 46ch;
+  color: var(--muted);
+  font-family: var(--em-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html[data-theme='emerald'] .btn {
+  font-family: var(--em-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .hero__btn {
+  font-family: var(--em-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .hero__btn.btn--primary::after {
+  margin-left: 6px;
+}
+
+html[data-theme='emerald'] .hero__spec-value {
+  font-family: var(--em-mono);
+  font-size: clamp(13.5px, 1.12vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+html[data-theme='emerald'] .hero__spec-label {
+  font-family: var(--em-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme='emerald'] .h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 80;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .works .h2,
+html[data-theme='emerald'] .cases .h2,
+html[data-theme='emerald'] .faq .h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+html[data-theme='emerald'] .calc__head .h2 {
+  max-width: 16ch;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 0.98;
+}
+
+html[data-theme='emerald'] .calc__lead {
+  max-width: 66ch;
+  color: var(--muted-on-dark);
+  font-family: var(--em-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html[data-theme='emerald'] .calc__bar,
+html[data-theme='emerald'] .calc__bar-title,
+html[data-theme='emerald'] .dropzone__actions .btn {
+  font-family: var(--em-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .calc__bar {
+  font-size: 11px;
+}
+
+html[data-theme='emerald'] .dropzone__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 80;
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .dropzone__actions .btn--primary {
+  min-height: 42px;
+  padding: 0 15px;
+  font-size: 11px;
+}
+
+html[data-theme='emerald'] .btn--text-on-dark {
+  font-family: var(--em-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .calc__filename {
+  font-family: var(--em-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+html[data-theme='emerald'] .calc__filesize,
+html[data-theme='emerald'] .calc__price-note,
+html[data-theme='emerald'] .calc__send-note {
+  font-family: var(--em-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+html[data-theme='emerald'] .calc__stat dt,
+html[data-theme='emerald'] .field__label {
+  font-family: var(--em-mono);
+  letter-spacing: 0.08em;
+}
+
+html[data-theme='emerald'] .calc__stat dd {
+  font-family: var(--em-mono);
+  font-weight: 700;
+}
+
+html[data-theme='emerald'] .calc__fit {
+  font-family: var(--em-mono);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+html[data-theme='emerald'] .calc__price-label {
+  font-family: var(--em-mono);
+  letter-spacing: 0.1em;
+}
+
+html[data-theme='emerald'] .calc__price-value {
+  font-family: var(--em-mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme='emerald'] .calc__send-btn {
+  min-height: 44px;
+  font-size: 11.5px;
+}
+
+html[data-theme='emerald'] .calc__panel .select,
+html[data-theme='emerald'] .calc__panel .qty {
+  font-family: var(--em-mono);
+  font-size: 12px;
+}
+
+html[data-theme='emerald'] .calc-msg {
+  font-family: var(--em-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[data-theme='emerald'] .calc__viewer-hint,
+html[data-theme='emerald'] .calc__viewer-reset,
+html[data-theme='emerald'] .btn--ghost-sm-on-dark {
+  font-family: var(--em-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme='emerald'] .work__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 80;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .work__spec-label {
+  font-family: var(--em-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+html[data-theme='emerald'] .work__spec-value {
+  font-family: var(--em-mono);
+  font-size: 12.5px;
+}
+
+html[data-theme='emerald'] .carousel__count {
+  font-family: var(--em-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+html[data-theme='emerald'] .cases__card .tab,
+html[data-theme='emerald'] .case-spec dt,
+html[data-theme='emerald'] .compare__badge,
+html[data-theme='emerald'] .compare__caption,
+html[data-theme='emerald'] .compare__note-label {
+  font-family: var(--em-mono);
+}
+
+html[data-theme='emerald'] .case-spec dt {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme='emerald'] .case-spec dd {
+  font-family: var(--em-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+html[data-theme='emerald'] .tabs .tab {
+  font-family: var(--em-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .faq-item__q {
+  font-family: var(--em-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .faq-item__a p {
+  font-family: var(--em-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+html[data-theme='emerald'] .faq__lead {
+  font-family: var(--em-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+html[data-theme='emerald'] .contacts .contacts__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 80;
+  font-size: clamp(34px, 3.3vw, 48px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .contacts__lead {
+  max-width: 40ch;
+  font-family: var(--em-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+html[data-theme='emerald'] .contacts__meta dt {
+  font-family: var(--em-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme='emerald'] .contacts__meta dd {
+  font-family: var(--em-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+html[data-theme='emerald'] .channel__name {
+  font-family: var(--em-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .channel__value {
+  font-family: var(--em-mono);
+  font-size: 12px;
+}
+
+html[data-theme='emerald'] .contacts .channel__actions .btn {
+  font-family: var(--em-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .contacts .btn--quiet {
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .footer .footer__logo {
+  color: #fbfaf7;
+}
+
+html[data-theme='emerald'] .footer__logo {
+  font-family: var(--em-mono);
+  font-size: 17px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html[data-theme='emerald'] .footer__meta,
+html[data-theme='emerald'] .footer__demo,
+html[data-theme='emerald'] .footer__up {
+  font-family: var(--em-mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+/* Компактный подвал на компьютере: блок в два раза ниже (не выше ~100 px в базовом масштабе) */
+@media (min-width: 900px) {
+  html[data-theme='emerald'] .footer {
+    padding: 16px 0 18px;
+  }
+
+  html[data-theme='emerald'] .footer__inner {
+    gap: 8px 16px;
+  }
+
+  html[data-theme='emerald'] .footer__brand {
+    gap: 4px;
+  }
+
+  html[data-theme='emerald'] .footer__logo {
+    gap: 5px;
+    font-size: 10.5px;
+  }
+
+  html[data-theme='emerald'] .footer__logo .logo__mark {
+    width: 14px;
+    height: 14px;
+  }
+
+  html[data-theme='emerald'] .footer__meta,
+  html[data-theme='emerald'] .footer__demo {
+    font-size: 8.5px;
+    line-height: 1.45;
+  }
+
+  html[data-theme='emerald'] .footer__demo {
+    max-width: 92ch;
+  }
+
+  html[data-theme='emerald'] .footer__up {
+    gap: 4px;
+    min-height: 0;
+    padding: 5px 10px;
+    font-size: 8.5px;
+  }
+
+  html[data-theme='emerald'] .footer__up::before {
+    font-size: 9px;
+  }
+
+  html[data-theme='emerald'].slides-mode.is-upscaled .footer {
+    height: calc(104px * var(--ui-scale));
+    padding: 0;
+  }
+
+  html[data-theme='emerald'].slides-mode.is-upscaled .footer__inner {
+    padding: 14px 24px 16px;
+  }
+}
+
+html[data-theme='emerald'] .dialog__title {
+  font-family: var(--font-head);
+  font-variation-settings: 'SHRP' 80;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme='emerald'] .dialog__text,
+html[data-theme='emerald'] .dialog__note {
+  font-family: var(--em-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+html[data-theme='emerald'] .messenger-link {
+  font-family: var(--em-mono);
+  font-size: 12.5px;
+}
+
+html[data-theme='emerald'] .mobile-cta__btn {
+  font-family: var(--em-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1099px) {
+  html[data-theme='emerald'] .hero__btn {
+    padding-inline: 13px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ---------- Кнопки героя по ширине карточек характеристик ---------- */
+
+@media (min-width: 560px) {
+  html[data-theme='emerald'] .hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  html[data-theme='emerald'] .hero__btn {
+    width: 100%;
+  }
+}
+
+/* ---------- «Наши работы»: крупнее и соседи ближе к главной карточке ---------- */
+
+@media (min-width: 900px) {
+  html[data-theme='emerald'] .carousel.is-ready .work {
+    width: min(540px, 42vw, calc((var(--slide-band-height, 650px) - 180px) * 0.99));
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work:not([data-pos]) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='0'] {
+    z-index: 7;
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(1);
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='1'] {
+    z-index: 5;
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: translate(-50%, -50%) translateX(calc(var(--shift, 310px) * 0.59)) translateY(12px) scale(0.82) rotate(3.2deg);
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='-1'] {
+    z-index: 5;
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: translate(-50%, -50%) translateX(calc(var(--shift, 310px) * -0.59)) translateY(12px) scale(0.82) rotate(-3.2deg);
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='2'] {
+    z-index: 3;
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: translate(-50%, -50%) translateX(calc(var(--shift, 310px) * 1.02)) translateY(24px) scale(0.7) rotate(6.5deg);
+    pointer-events: none;
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='-2'] {
+    z-index: 3;
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: translate(-50%, -50%) translateX(calc(var(--shift, 310px) * -1.02)) translateY(24px) scale(0.7) rotate(-6.5deg);
+    pointer-events: none;
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='0'] .work__card {
+    border-color: rgba(var(--amber-rgb), 0.68);
+    box-shadow:
+      0 38px 70px -38px rgba(16, 19, 22, 0.5),
+      0 0 0 1px rgba(var(--amber-rgb), 0.26),
+      0 0 46px -16px rgba(var(--amber-rgb), 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='1'] .work__card,
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='-1'] .work__card {
+    filter: brightness(0.82) saturate(0.88);
+  }
+
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='2'] .work__card,
+  html[data-theme='emerald'] .carousel.is-ready .work[data-pos='-2'] .work__card {
+    filter: brightness(0.68) saturate(0.8);
+  }
+}
+
+/* ---------- Пустой 3D-просмотр: изометрическая область печати ---------- */
+
+.calc__viewer-empty-art,
+.calc__viewer-empty-title {
+  display: none;
+}
+
+html[data-theme='emerald'] .calc__viewer:not(.has-model) .calc__canvas {
+  opacity: 0;
+}
+
+html[data-theme='emerald'] .calc__viewer.has-model .calc__canvas {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+html[data-theme='emerald'] .calc__viewer-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: clamp(12px, 2.2vh, 24px) 24px;
+  background: radial-gradient(72% 76% at 50% 42%, rgba(var(--amber-rgb), 0.09) 0%, transparent 72%);
+  color: #f2fff9;
+  text-align: center;
+}
+
+html[data-theme='emerald'] .calc__viewer-empty-legacy {
+  display: none;
+}
+
+html[data-theme='emerald'] .calc__viewer-empty-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+html[data-theme='emerald'] .calc-empty__svg {
+  display: block;
+  width: auto;
+  height: clamp(220px, 39vh, 350px);
+  max-width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.4));
+}
+
+html[data-theme='emerald'] .calc-empty__labels {
+  font-family: var(--em-mono);
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme='emerald'] .calc__viewer-empty-title {
+  display: block;
+  margin-top: 8px;
+  color: #f2fff9;
+  font-family: var(--font-head);
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 700;
+  font-variation-settings: 'SHRP' 84;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+@media (max-height: 760px) {
+  html[data-theme='emerald'] .calc-empty__svg {
+    height: clamp(128px, 27vh, 190px);
+  }
+}
+
+/* Цвета информационных схем героя (по умолчанию — светлая тема) */
+.hero__spec-scheme {
+  --scheme-ink: #15191c;
+  --scheme-line: #6b7278;
+  --scheme-rgb: 24, 27, 30;
+  --scheme-vat: #f4f1ea;
+  --scheme-muted: #5b6266;
+}
+
+/* ---------- Официальный знак белорусского рубля (иконочный шрифт Нацбанка) ---------- */
+
+@font-face {
+  font-family: 'nbrb';
+  src: url('/fonts/nbrb.woff2') format('woff2');
+  font-display: block;
+  unicode-range: U+E901, U+42, U+59, U+4E;
+}
+
+.nbrb-icon {
+  font-family: 'nbrb' !important;
+  font-style: normal;
+  font-weight: inherit;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  letter-spacing: 0;
+  font-synthesis: weight;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+}
+
+/* Глиф Нацбанка ниже цифр моноширинного шрифта (0,58 em против 0,71 em),
+   поэтому масштабируем его до высоты заглавных/цифр (0,71 / 0,58 ≈ 1,225)
+   и ставим на ту же базовую линию; font-weight наследуется — в жирных
+   заголовках и цене знак становится полужирным. */
+.byn-sign {
+  display: inline-block;
+  margin: 0 0.06em 0 0.3em;
+  font-size: 1.225em;
+  font-weight: inherit;
+  vertical-align: baseline;
+}
+
+.calc__price-value .byn-sign {
+  margin-left: 0.16em;
+  font-size: 1.225em;
+  vertical-align: baseline;
+}
+
+/* ---------- Угловой переключатель темы: светлая / тёмная ---------- */
+
+.mode-switch {
+  position: fixed;
+  left: clamp(14px, 1.6vw, 22px);
+  bottom: clamp(14px, 1.8vh, 20px);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(249, 244, 235, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--em-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mode-switch__btn:hover {
+  color: var(--graphite);
+}
+
+.mode-switch__btn[aria-pressed='true'] {
+  background: var(--graphite);
+  color: var(--surface);
+  box-shadow: 0 6px 14px -8px rgba(16, 19, 22, 0.5);
+}
+
+.mode-switch__btn svg {
+  flex: 0 0 auto;
+}
+
+html.slides-mode[data-slide='5'] .mode-switch {
+  display: none;
+}
+
+/* На телефоне (до 959 px) плашка скрыта — переключатель темы находится в «Меню» */
+@media (max-width: 959px) {
+  .mode-switch {
+    display: none;
+  }
+}
+
+/* Переключатель темы внутри мобильного «Меню» */
+.menu__theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.menu__theme-label {
+  color: var(--muted);
+  font-family: var(--em-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu__theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+html[data-mode='dark'] .mode-switch {
+  border-color: var(--line);
+  background: rgba(6, 17, 13, 0.82);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode='dark'] .mode-switch__btn {
+  color: #93a89f;
+}
+
+html[data-mode='dark'] .mode-switch__btn:hover {
+  color: #f4fbf7;
+}
+
+html[data-mode='dark'] .mode-switch__btn[aria-pressed='true'] {
+  background: linear-gradient(180deg, var(--amber-bright) 0%, var(--amber) 100%);
+  color: #04140d;
+  box-shadow: 0 6px 14px -10px rgba(var(--amber-rgb), 0.45);
+}

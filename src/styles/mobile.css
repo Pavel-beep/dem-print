@@ -1,0 +1,1008 @@
+/* ==========================================================================
+   Мобильная версия (до 899 px): каждый слайд целиком помещается в экран
+   телефона (390×844 и похожие) — без внутренней прокрутки слайда.
+   Переключатель темы на телефоне живёт в «Меню» (см. theme-emerald.css).
+   ========================================================================== */
+
+@media (max-width: 899px) {
+  /* ---------- Общее: слайд = один экран ---------- */
+
+  html.slides-mode main > section {
+    justify-content: center;
+    overflow: hidden;
+    padding-top: calc(var(--header-h, 68px) + 6px);
+    padding-bottom: 6px;
+  }
+
+  html.slides-mode main > section > .container {
+    margin-block: 0;
+    width: 100%;
+  }
+
+  /* Компактная закреплённая кнопка «Написать» внизу */
+  .mobile-cta {
+    padding: 8px 14px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-cta__btn {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  /* На слайдах с нижней CTA оставляем под неё место */
+  html.slides-mode #calc,
+  html.slides-mode #works,
+  html.slides-mode #cases,
+  html.slides-mode #faq {
+    padding-bottom: 66px;
+  }
+
+  html.slides-mode #contacts {
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- Герой ---------- */
+
+  html.slides-mode .hero {
+    justify-content: center;
+    padding-top: calc(var(--header-h, 68px) + 8px);
+    padding-bottom: 8px;
+  }
+
+  html.slides-mode .hero::after {
+    bottom: 0;
+  }
+
+  html.slides-mode .hero__grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.slides-mode .hero__title {
+    font-size: clamp(23px, 6.9vw, 33px);
+    line-height: 1.02;
+  }
+
+  html.slides-mode .hero__lead {
+    margin-top: 6px;
+    font-size: clamp(12.5px, 3.6vw, 15px);
+    line-height: 1.38;
+  }
+
+  html.slides-mode .hero .printer {
+    margin-top: 6px;
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  html.slides-mode .hero .printer__stage {
+    height: clamp(190px, calc(61svh - 165px), 420px);
+  }
+
+  html.slides-mode .hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  html.slides-mode .hero__btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  html.slides-mode .hero__btn.btn--primary::after {
+    margin-left: 4px;
+  }
+
+  html.slides-mode .hero__specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  html.slides-mode .hero__specs .hero__spec {
+    min-width: 0;
+    padding: 8px 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: rgba(248, 243, 233, 0.68);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  html[data-mode='dark'].slides-mode .hero__specs .hero__spec {
+    border-color: rgba(226, 255, 241, 0.12);
+    background: rgba(8, 20, 16, 0.66);
+  }
+
+  html.slides-mode .hero__spec-scheme {
+    display: none;
+  }
+
+  html.slides-mode .hero__spec-value {
+    font-size: clamp(11px, 3.2vw, 13px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: normal;
+  }
+
+  html.slides-mode .hero__spec-label {
+    margin-top: 2px;
+    font-size: 8.5px;
+    line-height: 1.22;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- Калькулятор ---------- */
+
+  html.slides-mode #calc {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h, 68px) + 6px);
+    padding-bottom: 66px;
+  }
+
+  html.slides-mode #calc:has(.calc__result:not([hidden])) {
+    padding-top: calc(var(--header-h, 68px) + 4px);
+    padding-bottom: 62px;
+  }
+
+  html.slides-mode #calc > .container {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    margin-block: 0;
+  }
+
+  html.slides-mode #calc .calc__head {
+    display: block;
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+  }
+
+  html.slides-mode #calc .calc__head .h2 {
+    font-size: clamp(23px, 6.9vw, 27px);
+    line-height: 1;
+  }
+
+  html.slides-mode #calc .calc__lead {
+    margin-top: 5px;
+    max-width: none;
+    font-size: clamp(11.5px, 3.3vw, 12.5px);
+    line-height: 1.36;
+  }
+
+  html.slides-mode .calc__window {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  html.slides-mode .calc__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  html.slides-mode .calc__panel {
+    flex: 0 0 auto;
+    padding: 8px 8px 7px;
+  }
+
+  html.slides-mode .calc__panel:has(> .dropzone:not([hidden])) {
+    display: flex;
+    padding: 8px;
+  }
+
+  html.slides-mode .calc__panel:has(> .dropzone:not([hidden])) > .dropzone {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 14px 14px 13px;
+    border-radius: 12px;
+  }
+
+  html.slides-mode .dropzone__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    border-radius: 11px;
+  }
+
+  html.slides-mode .dropzone__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  html.slides-mode .dropzone__title {
+    font-size: clamp(17px, 5vw, 20px);
+    line-height: 1.12;
+  }
+
+  html.slides-mode .dropzone__actions {
+    margin-top: 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  html.slides-mode .dropzone__actions .btn--primary {
+    min-height: 40px;
+    padding: 0 11px;
+    font-size: 9.5px;
+  }
+
+  html.slides-mode .calc .btn--text-on-dark {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  html.slides-mode .calc__viewer-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  html.slides-mode .calc__viewer {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  html.slides-mode .calc-empty__svg {
+    height: clamp(96px, calc(20svh - 10px), 228px);
+  }
+
+  html.slides-mode .calc__viewer-empty {
+    flex-direction: column;
+    padding: 4px 10px 8px;
+    gap: 0;
+  }
+
+  html.slides-mode .calc__viewer-empty-title {
+    margin-top: 4px;
+    font-size: 13.5px;
+  }
+
+  html.slides-mode .calc__viewer-hint,
+  html.slides-mode .calc__viewer-reset {
+    font-size: 9px;
+  }
+
+  /* Результат расчёта — тоже в один экран */
+  html.slides-mode .calc__file {
+    padding-bottom: 5px;
+  }
+
+  html.slides-mode .calc__filename {
+    font-size: 11.5px;
+  }
+
+  html.slides-mode .calc__filesize {
+    font-size: 8.5px;
+  }
+
+  html.slides-mode .calc__file .btn {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 8.5px;
+  }
+
+  html.slides-mode .calc__stats {
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  html.slides-mode .calc__stat {
+    padding: 4px 7px;
+    border-radius: 9px;
+  }
+
+  html.slides-mode .calc__stat dt {
+    font-size: 7.5px;
+  }
+
+  html.slides-mode .calc__stat dd {
+    margin-top: 0;
+    font-size: 12px;
+  }
+
+  html.slides-mode .calc__fit {
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 9.5px;
+  }
+
+  html.slides-mode .calc__options {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  html.slides-mode .calc__options .qty {
+    width: 100%;
+  }
+
+  html.slides-mode .field__label {
+    margin-bottom: 2px;
+    font-size: 7.5px;
+  }
+
+  html.slides-mode .calc__panel .select,
+  html.slides-mode .calc__panel .qty {
+    min-height: 32px;
+    border-radius: 9px;
+    font-size: 10.5px;
+  }
+
+  html.slides-mode .qty__btn {
+    width: 30px;
+  }
+
+  html.slides-mode .qty__input {
+    font-size: 12px;
+  }
+
+  html.slides-mode .calc__price {
+    margin-top: 5px;
+    padding: 5px 9px 6px;
+    border-radius: 11px;
+  }
+
+  html.slides-mode .calc__price-label {
+    font-size: 7.5px;
+  }
+
+  html.slides-mode .calc__price-value {
+    font-size: 21px;
+    line-height: 1.05;
+  }
+
+  html.slides-mode .calc__price-note {
+    margin-top: 1px;
+    font-size: 8.5px;
+    line-height: 1.3;
+  }
+
+  html.slides-mode .calc__send {
+    margin-top: 5px;
+    gap: 3px;
+  }
+
+  html.slides-mode .calc__send-btn {
+    min-height: 36px;
+    font-size: 11.5px;
+  }
+
+  html.slides-mode .calc__send-note {
+    font-size: 8.5px;
+    line-height: 1.28;
+  }
+
+  html.slides-mode .calc-msg {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  /* ---------- Наши работы ---------- */
+
+  html.slides-mode #works .h2 {
+    font-size: clamp(24px, 7vw, 27px);
+    line-height: 1;
+  }
+
+  html.slides-mode .works__lead {
+    max-width: none;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.38;
+  }
+
+  html.slides-mode .works__gallery {
+    margin-top: 8px;
+  }
+
+  html.slides-mode .carousel.is-ready .carousel__viewport {
+    height: clamp(240px, 54svh, 520px);
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+
+  html.slides-mode .carousel.is-ready .carousel__ui {
+    margin-top: 10px;
+  }
+
+  html.slides-mode .carousel.is-ready .carousel__progress {
+    margin-top: 6px;
+  }
+
+  html.slides-mode .carousel.is-ready .work {
+    width: min(330px, calc(100vw - 56px), calc((54svh - 128px) / 0.75));
+  }
+
+  html.slides-mode .work__card {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  html.slides-mode .work__card .work__media {
+    border-radius: 16px;
+  }
+
+  html.slides-mode .work__card .work__body {
+    gap: 6px;
+    padding: 8px 8px 8px;
+  }
+
+  html.slides-mode .work__card .work__title {
+    font-size: clamp(20px, 5.8vw, 25px);
+  }
+
+  html.slides-mode .work__card .work__specs {
+    gap: 5px 10px;
+    margin-top: 0;
+  }
+
+  html.slides-mode .work__card .work__spec {
+    gap: 2px;
+  }
+
+  html.slides-mode .work__card .work__spec-label {
+    font-size: 8.5px;
+  }
+
+  html.slides-mode .work__card .work__spec-value {
+    font-size: clamp(11.5px, 3.1vw, 14px);
+    line-height: 1.2;
+  }
+
+  /* ---------- Нет файла? Не проблема! ---------- */
+
+  html.slides-mode #cases > .container {
+    gap: 7px;
+  }
+
+  html.slides-mode #cases .h2 {
+    font-size: clamp(24px, 7vw, 27px);
+    line-height: 1;
+  }
+
+  html.slides-mode #cases .cases__lead {
+    max-width: none;
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.38;
+  }
+
+  html.slides-mode .cases__card {
+    margin-top: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  html.slides-mode .cases__card .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+    padding: 3px;
+    border-radius: 14px;
+  }
+
+  html.slides-mode .cases .tabs__thumb {
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: 10px;
+  }
+
+  html.slides-mode .cases__card .tab {
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+
+  html.slides-mode .cases__card .tab__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  html.slides-mode .case-panel {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  html.slides-mode .case-specs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 10px;
+    border-top: 0;
+  }
+
+  html.slides-mode #cases .case-spec {
+    padding: 11px 12px 12px;
+    border-radius: 14px;
+  }
+
+  html.slides-mode #cases .case-spec::before {
+    top: 8px;
+    right: 10px;
+    font-size: 22px;
+  }
+
+  html.slides-mode #cases .case-spec dt {
+    margin-bottom: 3px;
+    padding-right: 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+  }
+
+  html.slides-mode #cases .case-spec dd {
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+
+  html.slides-mode #cases .compare__stage {
+    height: clamp(186px, calc(100svh - 383px), 330px);
+    aspect-ratio: auto;
+    border-radius: 14px;
+  }
+
+  html.slides-mode .compare__badge {
+    top: 8px;
+    padding: 4px 9px;
+    font-size: 8.5px;
+  }
+
+  html.slides-mode .compare__badge--before {
+    left: 8px;
+  }
+
+  html.slides-mode .compare__badge--after {
+    right: 8px;
+  }
+
+  html.slides-mode .compare__knob {
+    width: 40px;
+    height: 40px;
+  }
+
+  html.slides-mode .compare__caption {
+    margin-top: 11px;
+    padding-left: 11px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  html.slides-mode .case-panel__tip {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  html.slides-mode .case-panel__tip-title {
+    font-size: 15px;
+  }
+
+  html.slides-mode .case-panel__tip p {
+    font-size: 12px;
+  }
+
+  /* ---------- Частые вопросы ---------- */
+
+  html.slides-mode #faq .faq__grid {
+    display: block;
+  }
+
+  html.slides-mode #faq .h2 {
+    font-size: clamp(24px, 7.2vw, 28px);
+    line-height: 1;
+  }
+
+  html.slides-mode .faq__lead {
+    margin-top: 5px;
+    max-width: none;
+    font-size: clamp(11px, 3.2vw, 13px);
+    line-height: 1.42;
+  }
+
+  html.slides-mode .faq__list {
+    gap: 4px;
+    margin-top: 7px;
+  }
+
+  html.slides-mode .faq-item {
+    border-radius: 13px;
+  }
+
+  html.slides-mode .faq-item__summary {
+    min-height: 48px;
+    padding: 9px 11px;
+    gap: 8px;
+  }
+
+  html.slides-mode .faq-item__q {
+    font-size: clamp(13.5px, 3.9vw, 15.5px);
+    line-height: 1.22;
+  }
+
+  html.slides-mode .faq-item__icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Линии крестика/минуса центрируются базовыми правилами (top/left 50% + translate) */
+  html.slides-mode .faq-item__icon::before {
+    width: 11px;
+    height: 1.6px;
+  }
+
+  html.slides-mode .faq-item__icon::after {
+    width: 1.6px;
+    height: 11px;
+  }
+
+  html.slides-mode .faq-item__a {
+    padding: 0 11px 10px;
+  }
+
+  html.slides-mode .faq-item__a p {
+    font-size: clamp(11.5px, 3.4vw, 13px);
+    line-height: 1.45;
+  }
+
+  /* ---------- Контакты и подвал ---------- */
+
+  html.slides-mode .contacts {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h, 68px) + 6px);
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  html.slides-mode .contacts > .container {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 0;
+    overflow: visible;
+  }
+
+  html.slides-mode .contacts__title,
+  html.slides-mode .contacts__lead,
+  html.slides-mode .channels,
+  html.slides-mode .contacts__map,
+  html.slides-mode .contacts__meta,
+  html.slides-mode .contacts .footer {
+    flex: 0 0 auto;
+  }
+
+  html.slides-mode .contacts__grid {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+    transform: none !important;
+  }
+
+  /* Порядок на телефоне: заголовок → подводка → каналы (контакты) → карта → адрес и часы */
+  html.slides-mode .contacts__intro {
+    display: contents;
+  }
+
+  html.slides-mode .contacts .contacts__title {
+    order: 1;
+    font-size: clamp(25px, 7.2vw, 32px);
+    line-height: 1;
+  }
+
+  html.slides-mode .contacts__lead {
+    order: 2;
+    margin-top: 5px;
+    max-width: none;
+    font-size: clamp(11.5px, 3.3vw, 13px);
+    line-height: 1.38;
+  }
+
+  html.slides-mode .contacts__meta {
+    order: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3px 10px;
+    max-width: none;
+    margin-top: 7px;
+    padding-top: 5px;
+  }
+
+  html.slides-mode .contacts__meta > div {
+    display: block;
+  }
+
+  html.slides-mode .contacts__meta > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  html.slides-mode .contacts__meta > .contacts__meta-person {
+    grid-column: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  html.slides-mode .contacts__meta dt {
+    margin-bottom: 0;
+    font-size: 8px;
+    letter-spacing: 0.07em;
+  }
+
+  html.slides-mode .contacts__meta dd {
+    font-size: clamp(11px, 3.1vw, 12.5px);
+    line-height: 1.3;
+  }
+
+  html.slides-mode .contacts__map {
+    order: 4;
+    max-width: none;
+    margin-top: 7px;
+    border-radius: 14px;
+  }
+
+  html.slides-mode .contacts__map-canvas {
+    height: clamp(100px, 18svh, 190px);
+  }
+
+  html.slides-mode .contacts__map-bar {
+    gap: 5px;
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+
+  html.slides-mode .contacts__map-addr {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html.slides-mode .contacts__map-link {
+    gap: 3px;
+    font-size: 8.5px;
+  }
+
+  html.slides-mode .channels {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  html.slides-mode .channel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 0;
+    padding: 4px 7px;
+    border-radius: 12px;
+  }
+
+  html.slides-mode .channel__who {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 7px;
+  }
+
+  html.slides-mode .channel__icon {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 9px;
+  }
+
+  html.slides-mode .channel__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  html.slides-mode .channel__name {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  html.slides-mode .channel__tag {
+    display: none;
+  }
+
+  html.slides-mode .channel__value {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 9.5px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html.slides-mode .channel__actions {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  html.slides-mode .contacts .channel__actions .btn {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+    min-height: 28px;
+    padding: 0 7px;
+    border-radius: 9px;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  html.slides-mode .contacts .channel__actions .btn.btn--quiet {
+    gap: 2px;
+    min-height: 16px;
+    padding: 0 1px;
+    border: 0;
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  html.slides-mode .contacts .channel__actions .btn--quiet svg {
+    width: 8px;
+    height: 8px;
+  }
+
+  html.slides-mode .contacts .footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: 5px 0 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  html.slides-mode .contacts .footer__inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  html.slides-mode .contacts .footer__brand {
+    gap: 3px;
+    min-width: 0;
+  }
+
+  html.slides-mode .contacts .footer__logo {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  html.slides-mode .contacts .footer__logo svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  html.slides-mode .contacts .footer__meta {
+    font-size: 7.5px;
+    line-height: 1.35;
+  }
+
+  html.slides-mode .contacts .footer__demo {
+    font-size: 7px;
+    line-height: 1.35;
+    max-width: none;
+  }
+
+  html.slides-mode .contacts .footer__up {
+    display: none;
+  }
+
+  /* Offscreen-слайды на телефоне не тратят время на отрисовку до прокрутки */
+  html.slides-mode main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100svh;
+  }
+
+  /* Короткие экраны (Chrome с адресной строкой и нижней панелью, ~600–720 px) */
+  @media (max-height: 720px) {
+    html.slides-mode #calc:has(.calc__result:not([hidden])) .calc__viewer-wrap {
+      display: none;
+    }
+
+    html.slides-mode #calc:has(.calc__result:not([hidden])) .calc__window,
+    html.slides-mode #calc:has(.calc__result:not([hidden])) .calc__body {
+      flex: 0 0 auto;
+    }
+
+    html.slides-mode #cases .case-spec {
+      padding: 8px 9px 9px;
+      border-radius: 12px;
+    }
+
+    html.slides-mode #cases .case-spec::before {
+      top: 5px;
+      right: 7px;
+      font-size: 18px;
+    }
+
+    html.slides-mode #cases .case-spec dt {
+      margin-bottom: 1px;
+      padding-right: 16px;
+      font-size: 8.5px;
+      letter-spacing: 0.05em;
+    }
+
+    html.slides-mode #cases .case-spec dd {
+      font-size: clamp(11.5px, 3.2vw, 12.5px);
+      line-height: 1.33;
+    }
+  }
+
+  /* Короткие экраны (Chrome с адресной строкой и нижней панелью, ~600 px) */
+  @media (max-height: 620px) {
+    html.slides-mode .carousel.is-ready .work {
+      width: min(300px, calc(100vw - 56px), calc((54svh - 144px) / 0.75));
+    }
+
+    html.slides-mode .contacts__map-canvas {
+      height: 86px;
+    }
+  }
+
+  /* Мобильная производительность: без тяжёлых backdrop-фильтров */
+  html.slides-mode *,
+  html.slides-mode dialog::backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

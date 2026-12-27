@@ -1,0 +1,40 @@
+{
+  "name": "dem-print",
+  "private": true,
+  "version": "0.23.0",
+  "type": "module",
+  "description": "DEM print — одностраничный сайт фотополимерной 3D-печати (Беларусь)",
+  "scripts": {
+    "dev": "vite --configLoader bundle",
+    "build": "tsc --noEmit && vite build --configLoader bundle",
+    "preview": "vite preview --port 4173 --configLoader bundle",
+    "test": "vitest run",
+    "sample": "node scripts/make-sample-stl.mjs",
+    "model:medallion": "node scripts/build-medallion-glb.mjs",
+    "map": "node scripts/make-map.mjs",
+    "render": "node scripts/render-images.mjs",
+    "poster": "node scripts/make-poster.mjs",
+    "check": "node scripts/make-fixtures.mjs && node scripts/qa.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "qa:a11y": "node scripts/qa-a11y.mjs",
+    "og": "node scripts/make-og.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "images:mobile": "node scripts/make-mobile-images.mjs",
+    "build:pages": "tsc --noEmit && vite build --base=/dem-print/ --configLoader bundle"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
